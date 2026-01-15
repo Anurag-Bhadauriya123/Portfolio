@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anurag Bhadauriya - Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes fadeIn {
+            from { 
+                opacity: 0; 
+                transform: translateY(20px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+        .animate-fadeIn {
+            animation: fadeIn 0.5s ease-out;
+        }
+        .section { 
+            display: none; 
+        }
+        .section.active { 
+            display: block; 
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white">
+    <nav class="fixed top-0 w-full bg-gray-900/95 backdrop-blur-sm border-b border-gray-800 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
+                AB
+            </h1>
+            
+            <div class="hidden md:flex gap-2">
+                <button onclick="showSection('about', this)" class="nav-btn px-4 py-2 rounded-lg transition-all text-gray-300 hover:bg-gray-800">About</button>
+                <button onclick="showSection('projects', this)" class="nav-btn px-4 py-2 rounded-lg transition-all text-gray-300 hover:bg-gray-800">Projects</button>
+                <button onclick="showSection('skills', this)" class="nav-btn px-4 py-2 rounded-lg transition-all text-gray-300 hover:bg-gray-800">Skills</button>
+                <button onclick="showSection('achievements', this)" class="nav-btn px-4 py-2 rounded-lg transition-all text-gray-300 hover:bg-gray-800">Achievements</button>
+            </div>
+
+            <button id="mobile-menu-btn" class="md:hidden text-gray-300">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-gray-900 border-t border-gray-800 px-4 py-4 flex flex-col gap-2">
+            <button onclick="showSection('about', this); closeMobileMenu()" class="nav-btn px-4 py-2 rounded-lg text-left text-gray-300 hover:bg-gray-800">About</button>
+            <button onclick="showSection('projects', this); closeMobileMenu()" class="nav-btn px-4 py-2 rounded-lg text-left text-gray-300 hover:bg-gray-800">Projects</button>
+            <button onclick="showSection('skills', this); closeMobileMenu()" class="nav-btn px-4 py-2 rounded-lg text-left text-gray-300 hover:bg-gray-800">Skills</button>
+            <button onclick="showSection('achievements', this); closeMobileMenu()" class="nav-btn px-4 py-2 rounded-lg text-left text-gray-300 hover:bg-gray-800">Achievements</button>
+        </div>
+    </nav>
+
+    <div class="pt-24 pb-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-8">
+                <h1 class="text-5xl md:text-6xl font-bold mb-4 bg-gradient-to-r from-blue-400 via-purple-500 to-pink-500 bg-clip-text text-transparent">
+                    Anurag Bhadauriya
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-400 mb-6">
+                    Full-Stack Developer & AI Enthusiast
+                </p>
+                <div class="flex flex-wrap justify-center gap-4 mb-6">
+                    <a href="mailto:anuragsinghbhadouria6@gmail.com" class="flex items-center gap-2 bg-gray-800 px-4 py-2 rounded-lg hover:bg-gray-700 transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                        Email
+                    </a>
+                    <a href="tel:+917668256410" class="flex items-center gap-2 bg-gray-800 px-4 py-2 rounded-lg hover:bg-gray-700 transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                        </svg>
+                        Call
+                    </a>
+                    <a href="https://linkedin.com/in/yourprofile" target="_blank" class="flex items-center gap-2 bg-gray-800 px-4 py-2 rounded-lg hover:bg-gray-700 transition">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                        </svg>
+                        LinkedIn
+                    </a>
+                    <a href="https://github.com/yourusername" target="_blank" class="flex items-center gap-2 bg-gray-800 px-4 py-2 rounded-lg hover:bg-gray-700 transition">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                        GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 pb-12">
+        <div id="about-section" class="section active animate-fadeIn">
+            <div class="space-y-8">
+                <div class="bg-gray-800/50 rounded-xl p-8 backdrop-blur">
+                    <h2 class="text-3xl font-bold mb-6 flex items-center gap-2">
+                        <svg class="w-8 h-8 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                        </svg>
+                        About Me
+                    </h2>
+                    <div class="space-y-4 text-gray-300">
+                        <p>Full-stack developer skilled in Next.js, Node.js, React, REST APIs, Express.js, MongoDB, with strong problem-solving abilities and experience in real-time and microservices-based applications.</p>
+                        <p>Currently enhancing backend expertise by learning Supabase, Clerk, and Inngest through hands-on projects, focusing on authentication, background workflows, security, and scalable system design.</p>
+                        <p>Exploring Generative AI concepts including LLMs, Transformers, RAG, embeddings (vectors), and fine-tuning PEFT, with hands-on understanding of real-world AI workflows.</p>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800/50 rounded-xl p-8 backdrop-blur">
+                    <h2 class="text-3xl font-bold mb-6">Education</h2>
+                    <div>
+                        <h3 class="text-xl font-semibold text-blue-400">Kamla Nehru Institute of Technology</h3>
+                        <p class="text-gray-400">B.Tech - Electronics Engineering</p>
+                        <p class="text-gray-400">August 2022 – Present | CGPA: 6.8</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="projects-section" class="section animate-fadeIn">
+            <h2 class="text-3xl font-bold mb-6 flex items-center gap-2">
+                <svg class="w-8 h-8 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path>
+                </svg>
+                Projects
+            </h2>
+            <div class="space-y-6">
+                <div class="bg-gray-800/50 rounded-xl p-8 backdrop-blur hover:bg-gray-800/70 transition">
+                    <div class="flex justify-between items-start mb-4 flex-wrap gap-2">
+                        <h3 class="text-2xl font-bold text-blue-400">AI Automated Financial Analytics Dashboard</h3>
+                        <span class="text-sm text-gray-500">August 2025 – Present</span>
+                    </div>
+                    <p class="text-sm text-gray-400 mb-4">Next.js, Tailwind, Shadcn UI, Prisma ORM, Supabase, Clerk, Inngest</p>
+                    <ul class="space-y-2">
+                        <li class="flex items-start gap-2 text-gray-300">
+                            <span class="text-blue-400 mt-1">•</span>
+                            <span>Developed responsive frontend with Gemini AI-powered insights</span>
+                        </li>
+                        <li class="flex items-start gap-2 text-gray-300">
+                            <span class="text-blue-400 mt-1">•</span>
+                            <span>Built scalable backend with Prisma ORM and Supabase for real-time analytics</span>
+                        </li>
+                        <li class="flex items-start gap-2 text-gray-300">
+                            <span class="text-blue-400 mt-1">•</span>
+                            <span>Implemented secure authentication with Clerk, Inngest, and Arcjet</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-gray-800/50 rounded-xl p-8 backdrop-blur hover:bg-gray-800/70 transition">
+                    <div class="flex justify-between items-start mb-4 flex-wrap gap-2">
+                        <h3 class="text-2xl font-bold text-blue-400">CrackExam</h3>
+                        <span class="text-sm text-gray-500">Aug 2024</span>
+                    </div>
+                    <p class="text-sm text-gray-400 mb-4">React.js, Express.js, MongoDB, Cloudinary, Multer, Nodemailer</p>
+                    <ul class="space-y-2">
+                        <li class="flex items-start gap-2 text-gray-300">
+                            <span class="text-blue-400 mt-1">•</span>
+                            <span>Full-stack app for uploading and managing exam papers in PDF format</span>
+                        </li>
+                        <li class="flex items-start gap-2 text-gray-300">
+                            <span class="text-blue-400 mt-1">•</span>
+                            <span>Secure PDF upload using Multer and Cloudinary with MongoDB metadata</span>
+                        </li>
+                        <li class="flex items-start gap-2 text-gray-300">
+                            <span class="text-blue-400 mt-1">•</span>
+                            <span>Built RESTful APIs for paper listing, viewing, updating, and deletion</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-gray-800/50 rounded-xl p-8 backdrop-blur hover:bg-gray-800/70 transition">
+                    <div class="flex justify-between items-start mb-4 flex-wrap gap-2">
+                        <h3 class="text-2xl font-bold text-blue-400">AI Cursor Frontend Builder</h3>
+                        <span class="text-sm text-gray-500">December 2024</span>
+                    </div>
+                    <p class="text-sm text-gray-400 mb-4">Gemini API, UTIL, ReadlineSync</p>
+                    <ul class="space-y-2">
+                        <li class="flex items-start gap-2 text-gray-300">
+                            <span class="text-blue-400 mt-1">•</span>
+                            <span>CLI-based AI agent converting prompts into functional frontend projects</span>
+                        </li>
+                        <li class="flex items-start gap-2 text-gray-300">
+                            <span class="text-blue-400 mt-1">•</span>
+                            <span>Implemented tool-based function calling and conversation memory</span>
+                        </li>
+                        <li class="flex items-start gap-2 text-gray-300">
+                            <span class="text-blue-400 mt-1">•</span>
+                            <span>Simulated Cursor IDE functionality for autonomous development</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="skills-section" class="section animate-fadeIn">
+            <h2 class="text-3xl font-bold mb-6 flex items-center gap-2">
+                <svg class="w-8 h-8 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path>
+                </svg>
+                Technical Skills
+            </h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-gray-800/50 rounded-xl p-6 backdrop-blur">
+                    <h3 class="text-xl font-semibold mb-4 text-blue-400">Technologies</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-gray-700 px-3 py-1 rounded-full text-sm">Generative AI</span>
+                        <span class="bg-gray-700 px-3 py-1 rounded-full text-sm">MERN Stack</span>
+                        <span class="bg-gray-700 px-3 py-1 rounded-full text-sm">REST APIs</span>
+                    </div>
+                </div>
+                <div class="bg-gray-800/50 rounded-xl p-6 backdrop-blur">
+                    <h3 class="text-xl font-semibold mb-4 text-blue-400">Languages</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-gray-700 px-3 py-1 rounded-full text-sm">C++</span>
+                        <span class="bg-gray-700 px-3 py-1 rounded-full text-sm">JavaScript</span>
+                        <span class="bg-gray-700 px-3 py-1 rounded-full text-sm">SQL</span>
+                    </div>
+                </div>
+                <div class="bg-gray-800/50 rounded-xl p-6 backdrop-blur">
+                    <h3 class="text-xl font-semibold mb-4 text-blue-400">Frameworks</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-gray-700 px-3 py-1 rounded-full text-sm">Node.js</span>
+                        <span class="bg-gray-700 px-3 py-1 rounded-full text-sm">Next.js</span>
+                        <span class="bg-gray-700 px-3 py-1 rounded-full text-sm">Express.js</span>
+                    </div>
+                </div>
+                <div class="bg-gray-800/50 rounded-xl p-6 backdrop-blur">
+                    <h3 class="text-xl font-semibold mb-4 text-blue-400">Libraries</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-gray-700 px-3 py-1 rounded-full text-sm">React.js</span>
+                        <span class="bg-gray-700 px-3 py-1 rounded-full text-sm">Tailwind CSS</span>
+                    </div>
+                </div>
+                <div class="bg-gray-800/50 rounded-xl p-6 backdrop-blur">
+                    <h3 class="text-xl font-semibold mb-4 text-blue-400">Fundamentals</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-gray-700 px-3 py-1 rounded-full text-sm">DSA</span>
+                        <span class="bg-gray-700 px-3 py-1 rounded-full text-sm">DBMS</span>
+                        <span class="bg-gray-700 px-3 py-1 rounded-full text-sm">OOPs</span>
+                    </div>
+                </div>
+                <div class="bg-gray-800/50 rounded-xl p-6 backdrop-blur">
+                    <h3 class="text-xl font-semibold mb-4 text-blue-400">Tools</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-gray-700 px-3 py-1 rounded-full text-sm">Git</span>
+                        <span class="bg-gray-700 px-3 py-1 rounded-full text-sm">VS Code</span>
+                        <span class="bg-gray-700 px-3 py-1 rounded-full text-sm">GitHub</span>
+                    </div>
+                </div>
+                <div class="bg-gray-800/50 rounded-xl p-6 backdrop-blur md:col-span-2">
+                    <h3 class="text-xl font-semibold mb-4 text-blue-400">Databases</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-gray-700 px-3 py-1 rounded-full text-sm">MongoDB</span>
+                        <span class="bg-gray-700 px-3 py-1 rounded-full text-sm">Supabase</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="achievements-section" class="section animate-fadeIn">
+            <h2 class="text-3xl font-bold mb-6 flex items-center gap-2">
+                <svg class="w-8 h-8 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
+                </svg>
+                Achievements & Activities
+            </h2>
+            <div class="space-y-6">
+                <div class="bg-gray-800/50 rounded-xl p-8 backdrop-blur">
+                    <h3 class="text-xl font-semibold mb-4 text-blue-400">Certifications & Coding</h3>
+                    <ul class="space-y-3 text-gray-300">
+                        <li class="flex items-start gap-2">
+                            <span class="text-yellow-400 mt-1">🏆</span>
+                            <span>SQL (Basic) Certification from HackerRank</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-yellow-400 mt-1">💻</span>
+                            <span>Solved 450+ DSA problems on GeeksforGeeks with Rating 1590</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-gray-800/50 rounded-xl p-8 backdrop-blur">
+                    <h3 class="text-xl font-semibold mb-4 text-blue-400">Extracurricular</h3>
+                    <div class="space-y-3 text-gray-300">
+                        <p class="font-semibold">Table Tennis - Vice Captain</p>
+                        <ul class="space-y-2 ml-4">
+                            <li class="flex items-start gap-2">
+                                <span class="text-green-400 mt-1">•</span>
+                                <span>Represented college at Spardha 2025</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-green-400 mt-1">•</span>
+                                <span>Led team coordination and match strategy</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showSection(sectionName, element) {
+            var sections = document.querySelectorAll('.section');
+            for (var i = 0; i < sections.length; i++) {
+                sections[i].classList.remove('active');
+            }
+            
+            document.getElementById(sectionName + '-section').classList.add('active');
+            
+            var buttons = document.querySelectorAll('.nav-btn');
+            for (var j = 0; j < buttons.length; j++) {
+                buttons[j].classList.remove('bg-blue-600', 'text-white');
+                buttons[j].classList.add('text-gray-300');
+            }
+            
+            if (element) {
+                element.classList.add('bg-blue-600', 'text-white');
+                element.classList.remove('text-gray-300');
+            }
+        }
+
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            var menu = document.getElementById('mobile-menu');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+            } else {
+                menu.classList.add('hidden');
+            }
+        });
+
+        function closeMobileMenu() {
+            document.getElementById('mobile-menu').classList.add('hidden');
+        }
+
+        window.addEventListener('DOMContentLoaded', function() {
+            var firstBtn = document.querySelector('.nav-btn');
+            firstBtn.classList.add('bg-blue-600', 'text-white');
+            firstBtn.classList.remove('text-gray-300');
+        });
+    </script>
+</body>
+</html>
